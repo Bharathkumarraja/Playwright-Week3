@@ -1,0 +1,16 @@
+import {test, expect} from "@playwright/test"
+test("Input Fields & Assertions", async({page}) => {
+await page.goto("https://leafground.com/input.xhtml")
+const disabled = await expect (page.locator("input[placeholder='Disabled']")).toBeDisabled()
+console.log("disabled")
+await page.waitForTimeout(5000)
+const username = page.getByRole('textbox', {name:"Username"})
+await expect(username).toBeEditable()
+await username.fill("Bharath")
+
+await expect.soft(page.getByPlaceholder('Babu Manickam', {exact: true})).toBeEnabled()
+
+await page.getByPlaceholder('Babu Manickam').fill('Playwright Learning')
+await page.waitForTimeout(5000)
+await page.locator('input[role="textbox"]').nth(4).fill('Bharath')
+})
