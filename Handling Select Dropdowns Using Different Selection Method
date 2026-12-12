@@ -1,0 +1,10 @@
+import {test} from "@playwright/test"
+test("Handling drop down", async({page}) => {
+    await page.goto("https://www.telerik.com/contact")
+    await page.locator("#Dropdown-1").selectOption({value: 'General Inquiries'})
+   await page.locator("#Dropdown-2").first().selectOption({label: 'DevCraft'})
+   await page.locator("select[title = 'Country dropdown']").selectOption({index: 2})
+await page.screenshot({ path: "homeAssignment.png", fullPage: true });
+
+   
+})
